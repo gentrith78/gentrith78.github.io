@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gentrit Hoxhaj portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of an AI automation and integration engineer with full-stack experience. Visitors browse selected projects with filters, a career timeline, client work, testimonials and skills. Clean white page with bold Manrope type, a drawn automation pipeline illustration and a warm yellow highlight; like a developer portfolio or online resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#4a5866,#a9b4bf);
+--line:light-dark(#e4e8ec,#262d35);--card:light-dark(#f5f7f9,#171d23);--y:#ffd84a;--yi:#101418;
+--slate:light-dark(#2e3c4a,#7f93a6);--deep:#101418;--chip:light-dark(#eef1f4,#1f262e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:800}
+h3{font-size:19px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--soft);font-size:17px;max-width:62ch;margin-top:14px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+nav .me{font-weight:800;text-decoration:none;font-size:18px;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav .me i{width:34px;height:34px;border-radius:50%;background:var(--y);color:var(--yi);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--soft);font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+nav .links a:hover{color:var(--ink);background:var(--chip)}
+@media(max-width:720px){nav .links{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;background:var(--chip);padding:8px 14px;border-radius:999px}
+.status b{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+.hero h1{font-size:clamp(42px,6.4vw,76px);font-weight:800;margin:22px 0 10px;line-height:1.02}
+.hero .role{font-size:clamp(20px,2.2vw,26px);font-weight:700;color:var(--slate);line-height:1.25}
+.hero .lede{font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.where{margin-top:22px;color:var(--soft);font-size:15px}
+.art{width:100%;height:auto}
+.art text{font-family:Manrope,system-ui,sans-serif}
+
+/* stats */
+.stats{border-block:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:0}
+.stat{padding:clamp(20px,3vw,34px);border-left:1px solid var(--line)}
+.stat:first-child{background:var(--y);color:var(--yi);border-left:0}
+.stat strong{display:block;font-size:clamp(38px,5vw,64px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.stat span{display:block;margin-top:8px;font-weight:600;font-size:15px;color:inherit;opacity:.8}
+.stats .band{padding-block:0}
+@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* work */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.proj{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.proj img{aspect-ratio:4/3;object-fit:cover;width:100%;height:auto;background:#fff;border-bottom:1px solid var(--line)}
+.proj .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj .tag{font-size:13px;font-weight:700;color:var(--slate)}
+.proj p{font-size:15px;color:var(--soft)}
+.proj p b{color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.chips span{font-size:13px;font-weight:600;background:var(--chip);padding:4px 11px;border-radius:999px}
+.proj[hidden]{display:none}
+
+/* timeline */
+.tl{display:grid;gap:14px;margin-top:34px}
+.yrs,.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:20px;align-items:center}
+.yrs div{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--soft)}
+.row .who b{display:block;font-weight:800;font-size:17px;line-height:1.25}
+.row .who span{font-size:14px;color:var(--soft)}
+.track{position:relative;height:40px;background:var(--chip);border-radius:10px}
+.track i{position:absolute;top:0;bottom:0;border-radius:10px;background:var(--slate);display:flex;align-items:center;padding:0 12px;color:#fff;font-style:normal;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+.track i.hot{background:var(--y);color:var(--yi)}
+@media(max-width:640px){.yrs,.row{grid-template-columns:minmax(0,1fr);gap:6px}.yrs>span{display:none}}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+@media(max-width:900px){.jobs{grid-template-columns:minmax(0,1fr)}}
+.job{border-top:3px solid var(--ink);padding-top:16px}
+.job .when{font-size:14px;font-weight:700;color:var(--slate)}
+.job h3{margin:6px 0 2px}
+.job .org{font-weight:600;color:var(--soft);font-size:15px;margin-bottom:10px}
+.job ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}
+.job li{margin-bottom:6px}
+.job li::marker{color:var(--ink)}
+
+/* clients */
+.clients{background:var(--card)}
+.cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.cl div{padding:18px 18px 18px 0;border-bottom:1px solid var(--line)}
+.cl b{display:block;font-size:17px;font-weight:800}
+.cl span{display:block;font-size:14px;color:var(--soft)}
+.cl em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--slate);margin-top:4px}
+
+/* quotes */
+.quotes .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+@media(max-width:900px){.quotes .wrap{grid-template-columns:minmax(0,1fr)}}
+blockquote{margin:0;padding:28px;border-radius:18px;background:var(--card);display:flex;flex-direction:column;gap:18px}
+blockquote:first-child{background:var(--y);color:var(--yi)}
+blockquote p{font-size:clamp(18px,1.8vw,21px);font-weight:700;line-height:1.4;letter-spacing:-.01em}
+blockquote footer{font-size:14px;font-weight:600;opacity:.75;margin-top:auto}
+.refs{margin-top:22px;color:var(--soft);font-size:15px}
+
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px;margin-top:34px}
+@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}}
+.sk h3{font-size:17px;margin-bottom:12px}
+.sk .chips span{font-size:14px;padding:6px 12px}
+
+/* footer */
+footer.end{background:var(--deep);color:#eef1f4}
+footer.end .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+@media(max-width:820px){footer.end .wrap{grid-template-columns:minmax(0,1fr)}}
+footer.end h2{color:#fff}
+footer.end .lede{color:#a9b4bf}
+footer.end .btn{background:var(--y);border-color:var(--y);color:var(--yi)}
+footer.end .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.why{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}.why li{position:relative;padding-left:34px;color:#d6dde4;font-size:16px}.why li::before{content:'';position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--y);-webkit-mask:none}.why li::after{content:'';position:absolute;left:7px;top:7px;width:5px;height:9px;border:solid var(--yi);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.why b{color:#fff}
+.facts{display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.facts div b{display:block;color:var(--y);font-size:14px;font-weight:700;margin-bottom:4px}
+.facts div span{color:#d6dde4;font-size:15px}
+.copy{max-width:1240px;margin:50px auto 0;padding-top:20px;border-top:1px solid #262d35;color:#7f8a95;font-size:14px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap band" style="padding-block:0">
+    <a class="me" href="#top"><i>GH</i>Gentrit Hoxhaj</a>
+    <div class="links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#clients">Clients</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+    <a class="btn" href="https://www.upwork.com/freelancers/~011ac362c56181f07b" target="_blank" rel="noopener">Upwork profile</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <span class="status"><b></b>Open to new roles</span>
+      <h1>Gentrit Hoxhaj</h1>
+      <p class="role">AI automation and integration engineer</p>
+      <p class="lede">I build LLM pipelines, RAG systems and AI agents that run inside real businesses: reading documents, answering leads, syncing CRMs and taking manual work off teams. I work full stack, from Python and Spring Boot back ends to Angular front ends, and connect everything end to end with n8n, Make and APIs.</p>
+      <div class="cta">
+        <a class="btn" href="#work">See selected work</a>
+        <a class="btn ghost" href="#contact">Message me</a>
+      </div>
+      <p class="where">Based in Kosovo, working remotely (CET) with teams in the UK, US and Europe.</p>
+    </div>
+
+    <svg class="art" viewBox="0 0 640 520" role="img" aria-label="Illustration of an automation pipeline: emails, documents, calls and chats flow into an AI step, which writes to a CRM, a database and Slack">
+      <defs>
+        <linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f5c518"/></linearGradient>
+        <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef1f4"/></linearGradient>
+        <linearGradient id="deep" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e3c4a"/><stop offset="1" stop-color="#101418"/></linearGradient>
+      </defs>
+      <!-- backdrop -->
+      <rect x="10" y="20" width="620" height="480" rx="34" fill="var(--card)"/>
+      <circle cx="320" cy="262" r="178" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 10"/>
+      <circle cx="320" cy="262" r="120" fill="none" stroke="var(--line)" stroke-width="2"/>
+      <!-- wires -->
+      <g fill="none" stroke="var(--slate)" stroke-width="3" stroke-linecap="round" opacity=".55">
+        <path d="M150 104 C 230 104, 240 220, 268 240"/>
+        <path d="M150 206 C 210 206, 230 250, 262 258"/>
+        <path d="M150 316 C 210 316, 230 276, 262 270"/>
+        <path d="M150 418 C 230 418, 240 300, 268 288"/>
+        <path d="M376 248 C 410 230, 420 120, 490 120"/>
+        <path d="M380 264 C 420 264, 440 262, 490 262"/>
+        <path d="M376 280 C 410 300, 420 404, 490 404"/>
+      </g>
+      <g fill="var(--ink)">
+        <circle cx="210" cy="150" r="5"/><circle cx="214" cy="228" r="5"/><circle cx="216" cy="300" r="5"/><circle cx="212" cy="378" r="5"/>
+        <circle cx="440" cy="160" r="5" fill="#d4a106"/><circle cx="440" cy="262" r="5" fill="#d4a106"/><circle cx="440" cy="366" r="5" fill="#d4a106"/>
+      </g>
+
+      <!-- inputs -->
+      <g>
+        <g transform="translate(40 70)">
+          <rect x="6" y="8" width="110" height="68" rx="14" fill="#101418" opacity=".12"/>
+          <rect width="110" height="68" rx="14" fill="url(#card)" stroke="var(--line)"/>
+          <rect x="26" y="14" width="58" height="38" rx="5" fill="#fff" stroke="#2e3c4a" stroke-width="2.5"/>
+          <path d="M27 16 L55 38 L83 16" fill="none" stroke="#2e3c4a" stroke-width="2.5" stroke-linejoin="round"/>
+          <text x="55" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#2e3c4a">Order emails</text>
+        </g>
+        <g transform="translate(40 172)">
+          <rect x="6" y="8" width="110" height="68" rx="14" fill="#101418" opacity=".12"/>
+          <rect width="110" height="68" rx="14" fill="url(#card)" stroke="var(--line)"/>
+          <path d="M38 10 h26 l12 12 v28 h-38 z" fill="#fff" stroke="#2e3c4a" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M64 10 v12 h12" fill="none" stroke="#2e3c4a" stroke-width="2.5"/>
+          <path d="M45 30 h22 M45 37 h22 M45 44 h14" stroke="#9aa7b3" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="55" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#2e3c4a">PDFs and plans</text>
+        </g>
+        <g transform="translate(40 282)">
+          <rect x="6" y="8" width="110" height="68" rx="14" fill="#101418" opacity=".12"/>
+          <rect width="110" height="68" rx="14" fill="url(#card)" stroke="var(--line)"/>
+          <path d="M40 14 q-6 0 -6 8 q2 16 18 28 q8 4 14 -2 l2 -6 l-8 -6 l-6 4 q-8 -6 -10 -12 l4 -6 l-4 -8 z" fill="#2e3c4a"/>
+          <path d="M66 18 q8 6 6 16 M72 12 q12 10 8 26" fill="none" stroke="#2e3c4a" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="55" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#2e3c4a">Calls</text>
+        </g>
+        <g transform="translate(40 384)">
+          <rect x="6" y="8" width="110" height="68" rx="14" fill="#101418" opacity=".12"/>
+          <rect width="110" height="68" rx="14" fill="url(#card)" stroke="var(--line)"/>
+          <path d="M28 14 h40 q8 0 8 8 v14 q0 8 -8 8 h-24 l-10 8 v-8 h-6 q-8 0 -8 -8 v-14 q0 -8 8 -8 z" fill="#2e3c4a"/>
+          <circle cx="40" cy="29" r="3" fill="#fff"/><circle cx="50" cy="29" r="3" fill="#fff"/><circle cx="60" cy="29" r="3" fill="#fff"/>
+          <text x="55" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#2e3c4a">Leads and chats</text>
+        </g>
+      </g>
+
+      <!-- AI core -->
+      <g>
+        <ellipse cx="326" cy="352" rx="70" ry="12" fill="#101418" opacity=".14"/>
+        <circle cx="320" cy="262" r="70" fill="url(#deep)"/>
+        <circle cx="320" cy="262" r="52" fill="url(#core)"/>
+        <path d="M282 236 a52 52 0 0 1 64 -22" fill="none" stroke="#fff6cf" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+        <text x="320" y="258" text-anchor="middle" font-size="26" font-weight="800" fill="#101418">AI</text>
+        <text x="320" y="280" text-anchor="middle" font-size="11" font-weight="700" fill="#101418">extract · decide</text>
+        <text x="320" y="364" text-anchor="middle" font-size="12" font-weight="700" fill="var(--soft)">LLMs · RAG · agents</text>
+      </g>
+
+      <!-- outputs -->
+      <g>
+        <g transform="translate(490 84)">
+          <rect x="6" y="8" width="112" height="72" rx="14" fill="#101418" opacity=".12"/>
+          <rect width="112" height="72" rx="14" fill="url(#card)" stroke="var(--line)"/>
+          <rect x="20" y="14" width="72" height="10" rx="3" fill="#2e3c4a"/>
+          <rect x="20" y="28" width="72" height="8" rx="3" fill="#c9d1d9"/>
+          <rect x="20" y="40" width="50" height="8" rx="3" fill="#ffd84a"/>
+          <text x="56" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#2e3c4a">CRM records</text>
+        </g>
+        <g transform="translate(490 226)">
+          <rect x="6" y="8" width="112" height="72" rx="14" fill="#101418" opacity=".12"/>
+          <rect width="112" height="72" rx="14" fill="url(#card)" stroke="var(--line)"/>
+          <ellipse cx="56" cy="16" rx="20" ry="6" fill="#2e3c4a"/>
+          <path d="M36 16 v24 a20 6 0 0 0 40 0 v-24" fill="#46586a"/>
+          <path d="M36 28 a20 6 0 0 0 40 0" fill="none" stroke="#9aa7b3" stroke-width="2"/>
+          <text x="56" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#2e3c4a">Quotes and data</text>
+        </g>
+        <g transform="translate(490 368)">
+          <rect x="6" y="8" width="112" height="72" rx="14" fill="#101418" opacity=".12"/>
+          <rect width="112" height="72" rx="14" fill="url(#card)" stroke="var(--line)"/>
+          <rect x="30" y="12" width="52" height="36" rx="8" fill="#2e3c4a"/>
+          <path d="M42 30 l8 8 l16 -16" fill="none" stroke="#ffd84a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="56" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#2e3c4a">Team notified</text>
+        </g>
+      </g>
+      <text x="96" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="var(--soft)">What comes in</text>
+      <text x="546" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="var(--soft)">What gets done</text>
+    </svg>
+  </div>
+</header>
+
+<section class="stats" aria-label="Track record">
+  <div class="band"><div class="wrap">
+    <div class="stat"><strong>100+</strong><span>projects delivered for clients in the US and Europe</span></div>
+    <div class="stat"><strong>100%</strong><span>Job Success Score on Upwork</span></div>
+    <div class="stat"><strong>68</strong><span>client reviews</span></div>
+    <div class="stat"><strong>Top Rated</strong><span>Upwork status</span></div>
+  </div></div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Selected work</h2>
+        <p class="lede">Systems that run in real business workflows, with validation, logging and documented handover.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="experience" style="padding-top:0">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="lede">Employed roles in data and AI engineering, with project work for clients alongside them since 2019.</p>
+    <div class="tl" id="tl"></div>
+    <div class="jobs">
+      <div class="job">
+        <div class="when">Dec 2024 – Dec 2026</div>
+        <h3>AI Integration &amp; Automation Engineer</h3>
+        <div class="org">BuildPartner, London · data team, remote</div>
+        <ul>
+          <li>Built AI and document-understanding systems for a construction-tech company.</li>
+          <li>Designed retrieval (RAG) pipelines on vector databases with schema-enforced outputs.</li>
+          <li>Shipped Python services and automations used in production.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">Apr 2024 – Feb 2025</div>
+        <h3>Data Engineering / AI Automation Expert</h3>
+        <div class="org">ProxyScrape · remote</div>
+        <ul>
+          <li>Built web scraping and data processing solutions, and automated parts of the marketing workflow.</li>
+          <li>Wrote technical blogs and produced YouTube tutorials on scraping and proxy tools.</li>
+          <li>Solved customers' technical issues with scraping tools and proxy setups.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">2019 – present</div>
+        <h3>Project-Based AI &amp; Automation Engineer</h3>
+        <div class="org">Upwork · clients in the US and Europe</div>
+        <ul>
+          <li>100+ projects with a 100% Job Success Score, 68 reviews and Top Rated status.</li>
+          <li>AI agents, RAG systems, LLM content pipelines, CRM integrations and large-scale web data extraction.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band clients" id="clients">
+  <div class="wrap">
+    <h2>Teams I've built for</h2>
+    <p class="lede">A selection of client engagements, with the people I worked with as they appear on Upwork.</p>
+    <div class="cl" id="cl"></div>
+  </div>
+</section>
+
+<section class="band quotes" aria-label="What clients say">
+  <div class="wrap" style="display:block">
+    <h2>What clients say</h2>
+  </div>
+  <div class="wrap">
+    <blockquote><p>"Extremely professional and uniquely transparent. Before starting he shared the plan, the risks and estimations. Every step of the way he was transparent and accountable."</p><footer>Ori Arditi, CTO, TheBuilder.ai</footer></blockquote>
+    <blockquote><p>"Great guy, very helpful for our build team. Wanted to always make sure things worked out as expected."</p><footer>Justin A., ThinkBot LLC</footer></blockquote>
+    <blockquote><p>"Great to work with, highly skilled."</p><footer>Client review, Salesforce enrichment project</footer></blockquote>
+  </div>
+  <div class="wrap"><p class="refs" style="grid-column:1/-1">Reference letters from Hugo Sells (BuildPartner) and Thibeau Maerevoet (CEO, ProxyScrape) are available on request.</p></div>
+</section>
+
+<section class="band" id="skills" style="padding-top:0">
+  <div class="wrap">
+    <h2>Toolkit</h2>
+    <div class="sk" id="sk"></div>
+  </div>
+</section>
+
+<footer class="end band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk about what you're building</h2>
+      <p class="lede">I'm open to full-time and contract roles in AI engineering, automation and full-stack integration work. Send me a message and I'll get back to you quickly.</p>
+      <ul class="why">
+        <li><b>Hiring?</b> I can join your team as an AI, automation or full-stack engineer.</li>
+        <li><b>Have a process that eats your team's time?</b> Tell me about it and I'll suggest how to automate it.</li>
+        <li><b>Have an AI agent or RAG idea?</b> I can take it from prototype to production.</li>
+      </ul>
+      <div class="cta">
+        <a class="btn" href="https://www.upwork.com/freelancers/~011ac362c56181f07b" target="_blank" rel="noopener">Send me a message</a>
+        <a class="btn ghost" href="#work">Back to the work</a>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b>Location</b><span>Kosovo, remote (CET)</span></div>
+      <div><b>Education</b><span>BSc Computer Science, AAB University, 2018 – 2021</span></div>
+      <div><b>Certification</b><span>Make Foundation, 2025</span></div>
+      <div><b>Languages</b><span>Albanian (native), English (full professional), German (conversational)</span></div>
+    </div>
+  </div>
+  <div class="copy">© 2026 Gentrit Hoxhaj</div>
+</footer>
+
+<script>
+{
+const P=[
+ {c:'agents',img:'leadqual',tag:'Lead response · Healthcare',t:'AI agent that qualifies leads on Messenger',p:'Five or six people were answering the same treatment inquiries at once.',b:'A ManyChat and n8n agent that follows a team-editable conversation flow, qualifies leads and insurance, and tags the most likely leads for follow-up.',ch:['n8n','ManyChat','AI agent','CRM tagging']},
+ {c:'agents',img:'voice',tag:'Customer contact · Clinic',t:'AI voice agent that books appointments',p:'Routine calls and bookings took up front-desk time.',b:'A Synthflow voice agent on Twilio, connected to GoHighLevel, that captures caller details, answers clinic questions and schedules appointments.',ch:['Voice AI','Synthflow','Twilio','GoHighLevel']},
+ {c:'automation',img:'printavo',tag:'Quote automation · Print business',t:'AI email-to-quote automation in Printavo',p:'Staff retyped incoming order emails into quotes by hand.',b:'An n8n workflow that extracts order details with AI, finds or creates the customer and creates the quote, with message-ID checks against duplicates, logging and retries.',ch:['n8n','LLM extraction','GraphQL API','Printavo']},
+ {c:'rag',img:'rag_content',tag:'Marketing automation · RAG',t:'Content engine grounded in client conversations',p:'LinkedIn content was generic and ignored what customers actually said.',b:'Fireflies call transcripts in a Supabase RAG knowledge base that generates content ideas from a ClickUp button, with LinkedIn performance fed back in.',ch:['Supabase','RAG','ClickUp','LinkedIn data']},
+ {c:'agents',img:'slack',tag:'Internal operations · AI agent',t:'Slack AI agent for everyday ops tasks',p:'The team kept switching tools for small lookups and updates.',b:'An agent that takes text or voice requests in Slack, decides what action is needed, and reads or updates Airtable records.',ch:['n8n','OpenAI','Slack','Airtable']},
+ {c:'rag',img:'rag',tag:'AI engineering · Python',t:'RAG pipeline built from scratch, with evaluation',p:'',b:'Document ingestion, chunking, LanceDB vector search, OpenAI question answering and batch performance evaluation in plain Python, with no framework.',ch:['Python','LanceDB','OpenAI','Evaluation']},
+ {c:'rag',img:'ocr',tag:'Document AI · Healthcare',t:'Healthcare file digitisation with OCR',p:'Legacy patient files sat in scanned PDFs and images.',b:'A Python pipeline using Google OCR that reads scanned files, extracts the fields that matter and turns them into organised digital records.',ch:['Python','Google OCR','PDF processing']},
+ {c:'rag',img:'llmeval',tag:'AI quality · Python',t:'LLM code evaluation and QA',p:'',b:'Reviewed AI-generated Python code, ran and tested it in Docker against edge cases, and validated the ratings and explanations given by evaluators.',ch:['Python','Docker','Evaluation']},
+ {c:'automation',img:'loxo',tag:'CRM data quality · Recruiting',t:'Google Sheets to Loxo CRM sync',p:'Repeated imports created the same person many times.',b:'A sync that checks existing contacts by name or email before creating them, plus reports that flag duplicate or missing records.',ch:['API integration','Deduplication','Reporting']},
+];
+const F=[['all','All work'],['agents','AI agents'],['rag','RAG and document AI'],['automation','Automation and CRM']];
+const grid=document.getElementById('grid'),fil=document.getElementById('filters');
+grid.innerHTML=P.map(x=>`<article class="proj" data-c="${x.c}"><img src="img/${x.img}.jpg" alt="Diagram of the ${x.t} workflow" loading="lazy" width="640" height="480"><div class="body"><div class="tag">${x.tag}</div><h3>${x.t}</h3>${x.p?`<p><b>Problem.</b> ${x.p}</p>`:''}<p><b>Built.</b> ${x.b}</p><div class="chips">${x.ch.map(c=>`<span>${c}</span>`).join('')}</div></div></article>`).join('');
+fil.innerHTML=F.map(([k,l],i)=>`<button type="button" id="f-${k}" data-k="${k}" aria-pressed="${i==0}">${l}</button>`).join('');
+fil.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+ fil.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ grid.querySelectorAll('.proj').forEach(a=>a.hidden=!(k=='all'||a.dataset.c==k));});
+
+const S=2019,E=2027,pct=y=>((y-S)/(E-S)*100).toFixed(2);
+const T=[['Upwork projects','100+ clients, alongside employment',2019,2027,'2019 – present',0],['ProxyScrape','Data engineering',2024.25,2025.17,'2024 – 25',0],['BuildPartner','AI integration, data team',2024.92,2027,'2024 – 26',1]];
+document.getElementById('tl').innerHTML=`<div class="yrs"><span></span><div>${[2019,2021,2023,2025,2027].map(y=>`<span>${y==2027?'Now':y}</span>`).join('')}</div></div>`+
+ T.map(([n,s,a,b,l,h])=>`<div class="row"><div class="who"><b>${n}</b><span>${s}</span></div><div class="track"><i class="${h?'hot':''}" style="left:${pct(a)}%;width:${(pct(b)-pct(a)).toFixed(2)}%">${l}</i></div></div>`).join('');
+
+const C=[['n8n','API endpoint research for 10 app integrations','Polina M.','May – Jun 2024'],['TheBuilder.ai','AI pipeline for regulatory web content','Ori Arditi, CTO','Jun – Aug 2025'],['ThinkBot LLC','Long-term automation engineer for an AI agency','Justin A.','Sep 2025 – Nov 2026'],['Energy.Media','AI content engine with the Claude API','Peter P.','Feb 2026 – present'],['Agentic IP','Senior AI engineer on an AI patent interviewer','Christine L.','Oct 2025'],['TravelPal','Python AI engineer on a chat travel assistant','Eddy M.','Jul 2025'],['In Astra','RAG system upgrade with LlamaIndex','Max B.','2024 – 2025'],['Corner League','LLM fine-tuning','Myles M.','2024 – 2025'],['Scaneca','Web scraping with AI page analysis','Dzmitry K.','Sep 2024 – Aug 2025'],['Stratus Digital','AI automation for a digital agency','Ali M.','Jun – Jul 2025'],['Howling Brands','AI and automation developer','William S.','Nov 2023 – May 2024'],['Structura Remodeling','Claude and Claude Code consultant','Yaakov H.','Dec 2026 – present']];
+document.getElementById('cl').innerHTML=C.map(([n,w,p,d])=>`<div><b>${n}</b><span>${w}</span><em>${p} · ${d}</em></div>`).join('');
+
+const K=[['LLMs and RAG',['Claude','OpenAI','AI agents','MCP','LangChain','LlamaIndex','pgvector','Pinecone']],['Backend',['Python','FastAPI','Django','Flask','Java','Spring Boot','REST and GraphQL APIs','PostgreSQL','Redis','Docker','AWS','GCP']],['Automation and CRM',['n8n','Make','Zapier','HubSpot','GoHighLevel','Airtable','Supabase','Salesforce']],['Document AI',['OCR','PDF parsing','Schema-enforced extraction','Pydantic']],['Web scraping',['Playwright','Selenium','Scrapy','Async crawling','Proxy rotation']],['Frontend',['Angular','TypeScript','JavaScript','HTML and CSS','Streamlit']]];
+document.getElementById('sk').innerHTML=K.map(([h,l])=>`<div><h3>${h}</h3><div class="chips">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
